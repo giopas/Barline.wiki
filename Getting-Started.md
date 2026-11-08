@@ -6,9 +6,13 @@ You don't need to install anything fancy, and nobody in the band needs an accoun
 
 This computer is home base for your band's songs. Pick whoever's laptop is usually around at rehearsal, or a cheap little computer like a Raspberry Pi that stays plugged in at your rehearsal space (see [[Running on a Raspberry Pi]]).
 
-- **On a Mac:** double-click `start-macos.command` in the `launchers` folder (or the packaged `SSP - Song and Setlist Planner.app` if you have that).
-- **On Windows:** double-click `start-windows.bat` (or the packaged `.exe`).
-- **On Linux:** run `start-linux.sh` (or the packaged build).
+The easy way: download SSP for your computer from the [latest release](https://github.com/giopas/SSP---Song-and-Setlist-Planner/releases/latest). Nothing else to install.
+
+- **On a Mac:** the `.dmg` (`arm64` for M1 and newer Macs, `x86_64` for older Intel ones). Open it and drag **SSP** into Applications. The first time, right-click SSP and choose **Open**: it isn't signed by Apple yet, so macOS asks once. On macOS 15 or newer, if that doesn't work, go to **System Settings › Privacy & Security** and click **Open Anyway**. If it says SSP "is damaged", that's just the download quarantine: open Terminal and paste `xattr -dr com.apple.quarantine "/Applications/SSP.app"`.
+- **On Windows:** the `-setup.exe`. It installs just for you (no admin password) and puts SSP in the Start menu. If Windows says "protected your PC", click **More info**, then **Run anyway**. The `.zip` works too, with no install.
+- **On Linux:** unpack the `.tar.gz` and run `SSP/SSP`.
+
+Got the source code instead (from GitHub, or for a Raspberry Pi)? Double-click `start-macos.command` or `start-windows.bat` in the `launchers` folder, or run `start-linux.sh`. Updating the app never touches your songs: they live in their own folder.
 
 A small window opens. That's the control panel, the only screen that looks like a normal computer program. Everything else happens in a browser, even on this same machine.
 
@@ -30,7 +34,11 @@ The control panel shows a QR code and one or more addresses, something like:
 http://192.168.1.20:8420/
 ```
 
-That's what every phone and tablet in the room opens.
+That's what every phone and tablet in the room opens. Click the address to open it on this computer too.
+
+Underneath, the **On stage** card fills in as people connect: one chip per phone or tablet, with the player it's set to ("Sam · Bass"), and the song that's on the live screens. The top-right corner says how many devices are connected. If something looks wrong, **Show log** at the bottom opens the server's log.
+
+The first time you press **Start server**, your computer may ask whether SSP can accept connections or find devices on your network (or Windows shows a firewall box). Say **Allow** (on Windows, tick **Private networks**), or the phones can't get in.
 
 ## Step 4: Get everyone on the same Wi-Fi
 
@@ -55,6 +63,14 @@ The first time a phone opens SSP, it asks who's using it. Pick yourself, and hin
 ## One thing worth knowing
 
 Anyone on that Wi-Fi who has the address can see and change everything. There's no separate login per band member. Treat the address the way you'd treat a whiteboard in your rehearsal room: anyone standing in the room can write on it. That's fine for a band that trusts each other in a room they control, which is what SSP is built for.
+
+## Keeping SSP up to date
+
+When a new version comes out, a blue bar appears at the top of the control panel: **SSP 0.13.0 is out**. **What's new** shows what changed; **Update and restart** downloads it, checks it isn't damaged or tampered with, closes SSP and opens the new one. Your songs, setlists and settings stay exactly where they are. If the server was running, press **Start server** again and the phones and tablets reconnect by themselves.
+
+SSP looks for a new version once when the control panel opens. That's the only time it talks to the internet, it sends nothing about you or your band, and with no internet (at a venue, say) it just stays quiet. To turn it off, click **Auto-check updates: on** at the bottom; **Check for updates** asks whenever you like.
+
+Running SSP from the source code? The bar tells you to run `git pull` in the SSP folder instead. On a Raspberry Pi, see "Updating" in [[Running on a Raspberry Pi]].
 
 ## Next
 
